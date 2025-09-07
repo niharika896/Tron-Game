@@ -8,14 +8,14 @@ using namespace std;
 int N=30;int M=20;
 vector<vector<int>> board(N, vector<int>(M, -1));
 int moves[4][2] = {
-    {1, 0},   // down //0
-    {-1, 0},  // up //1
-    {0, 1},   // right //2
-    {0, -1}   // left //3
+    {1, 0},   // right //0
+    {-1, 0},  // left //1
+    {0, 1},   // up //2
+    {0, -1}   // down //3
 };
 
 int bfsArea(pair<int,int> start) {
-    if (board[start.first][start.second] != -1) return 0;
+    // if (board[start.first][start.second] != -1) return 0;
     int count = 0;
     queue<pair<int,int>> q;
     vector<vector<bool>> visited(N, vector<bool>(M, false));
@@ -23,11 +23,11 @@ int bfsArea(pair<int,int> start) {
     visited[start.first][start.second] = true;
 
     while (!q.empty()) {
-        auto [x, y] = q.front(); q.pop();
+        auto v = q.front(); q.pop();
         count++;
 
         for (auto &mv : moves) {
-            int nx = x + mv[0], ny = y + mv[1];
+            int nx = v.first + mv[0], ny = v.second + mv[1];
             if (nx >= 0 && nx < N && ny >= 0 && ny < M &&
                 !visited[nx][ny] && board[nx][ny] == -1) {
                 visited[nx][ny] = true;
@@ -119,10 +119,10 @@ int main()
                 board[nx][ny] = -1;
                 if (score > bestScore) {
                     bestScore = score;
-                    if (i == 0) bestMove = "DOWN";
-                    if (i == 1) bestMove = "UP";
-                    if (i == 2) bestMove = "RIGHT";
-                    if (i == 3) bestMove = "LEFT";
+                    if (i == 0) bestMove = "RIGHT";
+                    if (i == 1) bestMove = "LEFT";
+                    if (i == 2) bestMove = "UP";
+                    if (i == 3) bestMove = "DOWN";
                 }
             }
         }
